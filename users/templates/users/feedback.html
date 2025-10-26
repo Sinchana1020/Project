@@ -1,0 +1,41 @@
+{% extends "users/base.html" %}
+{% block title %}Feedback Page{% endblock title %}
+{% block content %}
+    <div class="form-content">
+        <div class="container">
+            <div class="row justify-content-center">
+               <div class="row">
+				<div class="col-lg-6">
+                        <div class="card shadow-lg border-0 rounded-lg mt-0">
+                            <div class="card-header justify-content-center  pl-5 pr-5">
+                              <h3 class="font-weight-light text-center">Feedback</h3>
+                            </div>
+    <div class="form-content">
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+			<div class="form-group">
+				  <label class="control-label p-2" for="comment">Feedback:</label>
+				  <div class="col-sm-10">
+					 {{ feedbackForm.message }} 
+				  </div>
+				</div> 
+            <br><br>
+           <div class="form-group">        
+				  <div class=" col-sm-10">
+					<button type="submit" class="btn btn-dark btn-lg btn-default">Submit</button>
+				  </div>
+				</div>
+        </form>
+    </div>
+	</div>
+	    </div>
+				
+				<div class="col-lg-6">
+				   <img src="/static/images/contact-bg.png">
+				</div>
+				
+				 </div>
+		  </div>
+		    </div>
+			  </div>
+{% endblock content %}

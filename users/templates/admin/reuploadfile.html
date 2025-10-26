@@ -1,0 +1,100 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+
+{% block breadcrumbs %}<div class="breadcrumbs"><a href="{% url 'admin:index' %}">{% trans 'Home' %}</a></div>{% endblock %}
+{% load static %}
+{% block content %} 
+ <div class="container" id="articles-container">
+	<div class="card mb-3 box">
+{% csrf_token %}
+<div class="form-group">
+  <label for="file1">URL set:</label>
+  <input type="file"  class="form-control" name="file1" id="file1">
+  </div> 
+	 <div class="form-group">
+  <input type="submit" value='upload' class="btn btn-primary" onclick="uploadfiles()"/>
+  </div>
+    <div class="col-12">
+  <progress id="progressBar" value="0" max="100" style="width:300px;"></progress>
+  <h3 id="status"></h3>
+  <p id="loaded_n_total"></p>
+  </div> 
+ </div>
+ <h5>Format of Data Sample</h5>
+<div class="panel-group">
+    <div class="panel panel-default">
+      
+      <div id="collapse2" class="panel-collapse">
+		<table class="table table-responsive">
+		<tr>
+    {% for k,v1 in head.0 %}
+       <th>{{k}}</th>
+	{% endfor %} 
+  </tr>
+{% for   v in head %}
+  <tr>
+    {% for k,v1 in v %}
+       <td>{{v1}}</td>
+	{% endfor %} 
+  </tr>
+{% endfor %} 
+    </table> 
+	</div>
+	</div>
+	</div>
+<br/>
+<br/>
+</div> 
+ <script>
+ function _(el) {
+  return document.getElementById(el);
+} 
+function uploadfiles() { 
+
+  var file1 = _("file1").files[0]; 
+  // alert(file.name+" | "+file.size+" | "+file.type);
+  var formdata = new FormData();
+  formdata.append("file1", file1); 
+  formdata.append("csrfmiddlewaretoken", $('[name=csrfmiddlewaretoken]').val());
+  var ajax = new XMLHttpRequest();
+  ajax.upload.addEventListener("progress", progressHandler, false);
+  ajax.addEventListener("load", completeHandler, false);
+  ajax.addEventListener("error", errorHandler, false);
+  ajax.addEventListener("abort", abortHandler, false);
+  ajax.open("POST", "/admin/phishing/urlsetupload/savefile/");   
+  ajax.send(formdata);
+  return false;
+}  
+
+function progressHandler(event) {
+  _("loaded_n_total").innerHTML = "Uploaded " + event.loaded + " bytes of " + event.total;
+  var percent = (event.loaded / event.total) * 100;
+  _("progressBar").value = Math.round(percent);
+  _("status").innerHTML = Math.round(percent) + "% uploaded... please wait";
+}
+
+function completeHandler(event) {
+    response=event.target.responseText;
+	response=JSON.parse(response);
+  _("status").innerHTML =response.message;
+  //if(response.success)
+    // document.location.href="/";
+  _("progressBar").value = 0; //wil clear progress bar after successful upload
+}
+
+function errorHandler(event) {
+  _("status").innerHTML = "Upload Failed";
+}
+
+function abortHandler(event) {
+  _("status").innerHTML = "Upload Aborted";
+}
+ </script>
+ 
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css'%}">
+
+    <script src="{% static 'js/bootstrap.min.js'%}"></script> 
+	
+	 <script src="{% static 'js/jquery-3.3.1.min.js'%}"></script>
+  {% endblock %} 

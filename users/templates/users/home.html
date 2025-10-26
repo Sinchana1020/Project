@@ -1,0 +1,18 @@
+{% extends "users/base.html" %} 
+{% block content %}
+   <!--banner section start -->
+		<div class="container">
+			<h1 class="banner_taital">Detection of Malicious Social Bots using cyber Attacks Based on URL Features</h1>
+			<p class="free_text text-justify">In recent years, advancements in Internet and cloud technologies have led to a significant increase in electronic trading in which consumers make online purchases and transactions. This growth leads to unauthorized access to users’ sensitive information and damages the resources of an enterprise. Phishing is one of the familiar attacks that trick users to access malicious content and gain their information. In terms of website interface and uniform resource locator (URL), most phishing webpages look identical to the actual webpages. Various strategies for detecting phishing websites, such as blacklist, heuristic, Etc., have been suggested. However, due to inefficient security technologies, there is an exponential increase in the number of victims. The anonymous and uncontrollable framework of the Internet is more vulnerable to phishing attacks. Existing research works show that the performance of the phishing detection system is limited. There is a demand for an intelligent technique to protect users from the cyber-attacks. In this study, the author proposed a URL detection technique based on machine learning approaches. A recurrent neural network method is employed to detect phishing URL. Researcher evaluated the proposed method with thousands of malicious and  legitimate sites, respectively. The experiments’ outcome shows that the proposed method’s performance is better than the recent approaches in malicious URL detection.
+			</p>
+            <div class="read_bt">
+			{% if user.is_authenticated %}
+            	<div class="read_text"><a href="/checkwebsite">Start</a></div>
+				 {% else %}
+            	<div class="read_text"><a href="/login">Start</a></div>
+				   {% endif %}
+            </div>
+		</div>
+	<!--banner section end -->
+	<!--bg_main section start -->
+{% endblock content %}

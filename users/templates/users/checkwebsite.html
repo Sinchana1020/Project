@@ -1,0 +1,156 @@
+{% extends "users/base.html" %}
+{% block title %}Check website Page{% endblock title %}
+{% block content %}
+<br/>
+    	<main class="col-md-12">
+		<article class="card">
+		  <div class="card-header justify-content-center  pl-5 pr-5">
+                              <h3 class="font-weight-light text-center">Check Website<img style="width:50px;float:right;" src="/static/images/urlsearch.png"></h3>
+                            </div>
+		<div class="card-body">
+			<div class="row">
+			<div class="col-md-12">
+    <form action="{% url 'checkurl' %}" class="search" method='GET'>
+      <div class="input-group w-100">
+          <input type="text" class="form-control" style="width:60%;" placeholder="URL(with http or https)" name="website" value="{{website}}"> 
+          <div class="input-group-append">
+            <button class="btn btn-primary" type="submit">
+              <i class="fa fa-search"></i>
+            </button>
+          </div>
+        </div>
+		<span class="h6 timer"></span>
+    </form> <!-- search-wrap .end// -->
+  </div> <!-- col.// -->
+          <div class="col m-5 p-3 h4">
+  		  <div class="col-11 text-center" id="result">
+		    <h1 class="msg"></h1>
+			<div class="data"></div>
+		  </div>
+		  </div>
+			</div> <!-- row.// -->
+		</div> <!-- card-body .// -->
+
+		</article> <!-- order-group.// -->
+	</main>
+	
+{% endblock content %}
+	{% block footer %}
+<script>
+ var timer=0;
+ var stimer=null; 
+ (function($){
+    $('.search').off('submit');
+	$('.search').submit(function(e){
+	   e.preventDefault(); // avoid to execute the actual submit of the form.
+
+	      var form = $(this);
+	      var url = form.attr('action'); 
+	      var data=form.serialize(); 
+		   $('#result .msg').html('');
+		  $('#result .data').removeClass('alert alert-success alert-danger');
+		  $('#result .data').html("Searching...........<br/><img src='/static/images/searching-unscreen.gif' style='width:150px;'>");
+	      $.ajax({ 
+	             url: $(this).attr("action"),  
+	             data:data , // serializes the form's elements.
+	   		    dataType: "json",
+	             success: function(data)
+	             {
+	   		      if(data.success==1)
+	                  { 
+					    	$('#result .data').addClass('alert alert-success'); 
+							$('#result .msg').html("<span class='text-success'>"+data.message+"</span>"); 
+							$('#result .msg').append("<br/><img  style='width:150px' src='/static/images/happy.png'>");
+					  } // show response from the php script.
+	   			  else if(data.success==0)
+	   				  {
+	   			       
+					    	$('#result .data').addClass('alert alert-danger');
+							$('#result .msg').html("<span class='text-danger'>"+data.message+"</span>");
+							$('#result .msg').append("<br/><img  style='width:150px' src='/static/images/phishing.png'>");
+	   				  }else if(data.success==-1)
+	   				  {
+	   			       
+					    	$('#result .data').addClass('alert alert-danger');
+							$('#result .msg').html("<span class='text-danger'>"+data.message+"</span>");
+							$('#result .msg').append("<br/><img  style='width:150px' src='/static/images/notfound.png'>");
+	   				  }
+					   $('#result .data').html("");
+					  if(data.pred)
+					  {
+					          $('#result .data').html("<br/><br/>URL Fetures:<br/><p>"); 
+					          $('#result .data').append(data.pred.replaceAll(",","</p><p>")); 
+							  $('#result .data').append("</p>");
+	   		           }
+					   timer=30;
+					   stimer=setInterval(function(){
+					    if(timer<=0)
+						   {
+						      $(".timer").html("");
+							  clearInterval(stimer);
+							  return;
+						   }
+						timer--;$(".timer").html("Please wait "+timer+" seconds before checking next URL.");
+						
+						},1000);
+	   		      }
+	           });
+	});
+ })(jQuery);
+</script>
+<style>
+   #result p{font-size: 14px;
+    color: #4444e1;}
+	 table.timecard {
+	margin: auto;
+	width: 100%;
+	border-collapse: collapse;
+	border: 1px solid #fff; /*for older IE*/
+	border-style: hidden;
+}
+
+table.timecard caption {
+	background-color: #f79646;
+	color: #fff;
+	font-size: x-large;
+	font-weight: bold;
+	letter-spacing: .3em;
+}
+
+table.timecard thead th {
+	padding: 8px;
+	background-color: #fde9d9;
+	font-size: large;
+}
+ 
+table.timecard th, table.timecard td {
+	padding: 3px;
+	border-width: 1px;
+	border-style: solid;
+	border-color: #f79646 #ccc;
+}
+
+table.timecard td {
+	text-align: right;
+	    font-size: 16px;
+}
+
+table.timecard tbody th {
+	text-align: left;
+	font-weight: normal;
+}
+table.found tr th:first-child,
+table.found tr td:first-child
+{
+ display:none;
+}
+#html-2-pdfwrapper{
+color: #000000;
+    text-align: justify;
+    font-size: 18px;
+}
+div#html-2-pdfwrapper p {
+    display: none;
+}
+</style>
+{% endblock footer %}

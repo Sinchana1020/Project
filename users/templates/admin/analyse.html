@@ -1,0 +1,12 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+
+{% block breadcrumbs %}<div class="breadcrumbs"><a href="{% url 'admin:index' %}">{% trans 'Home' %}</a></div>{% endblock %}
+{% load static %}
+{% block content %} 
+  <h4>{{datacount}}</h4>
+  <img src="{% static '/analysis/visualize.png' %}"  style="width: auto;margin: 10px;"> 
+  <hr/>
+   
+ 
+{% endblock %}
